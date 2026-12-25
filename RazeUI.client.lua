@@ -36,7 +36,14 @@ local function button(parent, text, x,y,w,h, light)
 	if not light then stroke(b, Color3.fromRGB(55,55,55)) end
 	return b
 end
-label(panel,"Raze Redeemer",10,5,135,28,14)
+local title = label(panel,"Raze Redeemer",10,5,135,28,14)
+local drag = make("UIDragDetector", title, {ResponseStyle = Enum.UIDragDetectorResponseStyle.CustomOffset})
+local startPosition
+drag.DragStart:Connect(function() startPosition = panel.Position end)
+drag.DragContinue:Connect(function()
+	local delta = drag.DragUDim2
+	panel.Position = UDim2.new(startPosition.X.Scale, startPosition.X.Offset + delta.X.Offset, startPosition.Y.Scale, startPosition.Y.Offset + delta.Y.Offset)
+end)
 button(panel,"Helper",147,4,62,30,false)
 button(panel,"Test",212,4,43,30,false)
 button(panel,"Live Feed",258,4,72,30,false)
